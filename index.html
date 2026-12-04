@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>رستوران مک دونالد | سفارش آنلاین</title>
+    <meta name="description" content="منوی رستوران مک دونالد شعبه تهران؛ همبرگر، سیب‌زمینی، نوشیدنی و سالاد را آنلاین سفارش دهید." />
+    <meta name="theme-color" content="#d93a14" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">M</span>
+          <div>
+            <h1 class="brand__name">رستوران مک دونالد</h1>
+            <p class="brand__sub">شعبه تهران · سفارش آنلاین</p>
+          </div>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="دسته‌بندی منو">
+        <ul class="container tabs__list" id="tabs"></ul>
+      </nav>
+    </header>
+
+    <div class="container layout">
+      <main class="menu" id="menu" aria-label="منوی غذا"></main>
+
+      <aside class="cart" id="cart" aria-labelledby="cart-title">
+        <div class="cart__head">
+          <h2 class="cart__title" id="cart-title">
+            سفارش شما <span class="cart__count" id="cart-count" hidden></span>
+          </h2>
+          <button class="icon-btn cart__close" id="cart-close" type="button" aria-label="بستن سبد سفارش">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <div class="cart__body" id="cart-items"></div>
+
+        <div class="cart__foot">
+          <form class="coupon" id="coupon-form" novalidate>
+            <label class="sr-only" for="coupon-input">کد تخفیف</label>
+            <input class="coupon__input" id="coupon-input" type="text" placeholder="کد تخفیف دارید؟" autocomplete="off" autocapitalize="off" spellcheck="false" />
+            <button class="coupon__btn" type="submit">اعمال</button>
+          </form>
+          <p class="coupon__msg" id="coupon-msg" role="status" hidden></p>
+
+          <dl class="summary" aria-live="polite">
+            <div class="summary__row"><dt>جمع سفارش</dt><dd id="subtotal">۰ تومان</dd></div>
+            <div class="summary__row"><dt>حق سرویس (<span id="tax-percent">۱۰</span>٪)</dt><dd id="tax">۰ تومان</dd></div>
+            <div class="summary__row summary__row--discount" id="discount-row" hidden>
+              <dt>
+                تخفیف
+                <button class="chip" id="discount-chip" type="button" aria-label="حذف کد تخفیف"></button>
+              </dt>
+              <dd id="discount">۰ تومان</dd>
+            </div>
+            <div class="summary__row summary__row--total"><dt>مبلغ قابل پرداخت</dt><dd id="total">۰ تومان</dd></div>
+          </dl>
+
+          <button class="btn btn--primary btn--block" id="submit-order" type="button">ثبت سفارش</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- نوار شناور موبایل -->
+    <div class="checkbar" id="checkbar" hidden>
+      <button class="checkbar__btn" id="open-cart" type="button" aria-controls="cart" aria-expanded="false">
+        <span class="checkbar__count" id="checkbar-count">۰</span>
+        <span class="checkbar__label">مشاهده سفارش</span>
+        <span class="checkbar__total" id="checkbar-total">۰ تومان</span>
+      </button>
+    </div>
+    <div class="backdrop" id="backdrop" hidden></div>
+
+    <!-- تأیید سفارش -->
+    <dialog class="modal" id="confirm-dialog" aria-labelledby="confirm-title">
+      <div class="modal__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2 class="modal__title" id="confirm-title">سفارش شما ثبت شد</h2>
+      <ul class="modal__list" id="confirm-list"></ul>
+      <p class="modal__total"><span>مبلغ پرداختی</span><strong id="confirm-total"></strong></p>
+      <button class="btn btn--primary btn--block" id="confirm-close" type="button">بسیار خب</button>
+    </dialog>
+
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
